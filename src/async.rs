@@ -58,6 +58,12 @@ impl<S: Sleeper> AsyncClient<S> {
         }
 
         #[cfg(not(target_arch = "wasm32"))]
+        if let Some(connect_timeout) = builder.connect_timeout {
+            client_builder =
+                client_builder.connect_timeout(core::time::Duration::from_secs(connect_timeout));
+        }
+
+        #[cfg(not(target_arch = "wasm32"))]
         if let Some(timeout) = builder.timeout {
             client_builder = client_builder.timeout(core::time::Duration::from_secs(timeout));
         }

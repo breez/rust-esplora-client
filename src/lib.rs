@@ -129,6 +129,8 @@ pub struct Builder {
     ///
     /// The proxy is ignored when targeting `wasm32`.
     pub proxy: Option<String>,
+    /// Connect timeout.
+    pub connect_timeout: Option<u64>,
     /// Socket timeout.
     pub timeout: Option<u64>,
     /// HTTP headers to set on every request made to Esplora server.
@@ -143,6 +145,7 @@ impl Builder {
         Builder {
             base_url: base_url.to_string(),
             proxy: None,
+            connect_timeout: None,
             timeout: None,
             headers: HashMap::new(),
             max_retries: DEFAULT_MAX_RETRIES,
@@ -152,6 +155,12 @@ impl Builder {
     /// Set the proxy of the builder
     pub fn proxy(mut self, proxy: &str) -> Self {
         self.proxy = Some(proxy.to_string());
+        self
+    }
+
+    /// Set the connect timeout of the builder
+    pub fn connect_timeout(mut self, timeout: u64) -> Self {
+        self.connect_timeout = Some(timeout);
         self
     }
 
